@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Antojitos Paty - Enlaces</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --azul-wivdo: #2D5BFF;
+            --rojo-pastel: #FF6B6B;
+            --amarillo-claro: #FFF78A;
+            --amarillo-apagado: #E6DAA6;
+        }
+        
+        body {
+            background: linear-gradient(135deg, var(--amarillo-apagado), var(--amarillo-claro));
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 500px;
+            text-align: center;
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+            padding: 30px 20px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 10px;
+            background: linear-gradient(to right, var(--rojo-pastel), var(--azul-wivdo), var(--amarillo-claro));
+            z-index: -1;
+        }
+        
+        .logo-container {
+            margin-bottom: 30px;
+            padding: 0 20px;
+        }
+        
+        .logo {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+        
+        .logo-main {
+            font-family: 'Pacifico', cursive;
+            font-size: 3.8rem;
+            color: var(--rojo-pastel);
+            text-shadow: 3px 3px 0 var(--amarillo-claro);
+            letter-spacing: 1px;
+            line-height: 1;
+            position: relative;
+        }
+        
+        .logo-sub {
+            font-family: 'Roboto', sans-serif;
+            font-weight: 800;
+            font-size: 2rem;
+            color: var(--azul-wivdo);
+            letter-spacing: 3px;
+            margin-top: -8px;
+            padding: 0 10px;
+            text-transform: uppercase;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .logo-sub::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(to right, var(--rojo-pastel), var(--azul-wivdo));
+            border-radius: 2px;
+        }
+        
+        .slogan {
+            color: #555;
+            font-size: 1.1rem;
+            margin-top: 20px;
+            font-style: italic;
+            background: rgba(255, 255, 255, 0.7);
+            padding: 8px 15px;
+            border-radius: 20px;
+            display: inline-block;
+            border: 1px dashed var(--rojo-pastel);
+        }
+        
+        .links-container {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            margin-top: 30px;
+        }
+        
+        .link-item {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 18px 25px;
+            border-radius: 15px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.2rem;
+            color: white;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        .link-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.1));
+            z-index: -1;
+        }
+        
+        .link-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .link-item:hover::after {
+            opacity: 1;
+        }
+        
+        .link-item i {
+            margin-right: 15px;
+            font-size: 1.5rem;
+            background: rgba(255, 255, 255, 0.3);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .whatsapp {
+            background: linear-gradient(to right, #25D366, #128C7E);
+        }
+        
+        .instagram {
+            background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+        }
+        
+        .menu {
+            background: linear-gradient(to right, var(--azul-wivdo), #1a47a8);
+        }
+        
+        .footer {
+            margin-top: 40px;
+            color: #777;
+            font-size: 0.9rem;
+            padding: 10px;
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 10px;
+        }
+        
+        .color-palette {
+            display: flex;
+            justify-content: center;
+            margin-top: 25px;
+            gap: 8px;
+        }
+        
+        .color-box {
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            border: 2px solid white;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .color-box:hover {
+            transform: scale(1.2);
+        }
+        
+        .color-1 { background-color: var(--azul-wivdo); }
+        .color-2 { background-color: var(--rojo-pastel); }
+        .color-3 { background-color: var(--amarillo-claro); }
+        .color-4 { background-color: var(--amarillo-apagado); }
+        
+        .bubble {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            z-index: 0;
+        }
+        
+        @media (max-width: 480px) {
+            .logo-main {
+                font-size: 3rem;
+            }
+            
+            .logo-sub {
+                font-size: 1.5rem;
+            }
+            
+            .link-item {
+                padding: 16px 20px;
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Roboto:wght@800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Bubbles for decoration -->
+    <div class="bubble" style="width: 80px; height: 80px; top: 10%; left: 10%;"></div>
+    <div class="bubble" style="width: 120px; height: 120px; bottom: 15%; right: 12%;"></div>
+    <div class="bubble" style="width: 60px; height: 60px; top: 40%; left: 5%;"></div>
+    <div class="bubble" style="width: 90px; height: 90px; bottom: 25%; left: 20%;"></div>
+    
+    <div class="container">
+        <div class="logo-container">
+            <div class="logo">
+                <div class="logo-main">Antojitos</div>
+                <div class="logo-sub">Paty</div>
+            </div>
+            <p class="slogan">Deliciosos antojos con sabor casero</p>
+        </div>
+        
+        <div class="links-container">
+            <a href="https://wa.me/584242125422" class="link-item whatsapp" target="_blank">
+                <i class="fab fa-whatsapp"></i>
+                WhatsApp: Soleil
+            </a>
+            
+            <a href="https://www.instagram.com/quieroantojitospaty?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" class="link-item instagram" target="_blank">
+                <i class="fab fa-instagram"></i>
+                Instagram
+            </a>
+            
+            <a href="https://www.canva.com/design/DAGvXGNUBhk/XscB3QBCMDgrzwBjOasgJA/edit?utm_content=DAGvXGNUBhk&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton" class="link-item menu" target="_blank">
+                <i class="fas fa-utensils"></i>
+                Ver Menú
+            </a>
+        </div>
+        
+        <div class="color-palette">
+            <div class="color-box color-1" title="Azul Wivdo"></div>
+            <div class="color-box color-2" title="Rojo Pastel"></div>
+            <div class="color-box color-3" title="Amarillo Claro"></div>
+            <div class="color-box color-4" title="Amarillo Apagado"></div>
+        </div>
+        
+        <div class="footer">
+            <p>Antojitos Paty © 2023 - Todos los derechos reservados</p>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const links = document.querySelectorAll('.link-item');
+            
+            // Add click animation to links
+            links.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    this.style.transform = 'scale(0.98)';
+                    setTimeout(() => {
+                        this.style.transform = '';
+                    }, 200);
+                });
+            });
+            
+            // Create additional bubbles dynamically
+            const container = document.querySelector('.container');
+            for (let i = 0; i < 5; i++) {
+                const bubble = document.createElement('div');
+                bubble.className = 'bubble';
+                const size = Math.random() * 70 + 30;
+                const top = Math.random() * 100;
+                const left = Math.random() * 100;
+                const opacity = Math.random() * 0.3 + 0.1;
+                
+                bubble.style.width = `${size}px`;
+                bubble.style.height = `${size}px`;
+                bubble.style.top = `${top}%`;
+                bubble.style.left = `${left}%`;
+                bubble.style.opacity = opacity;
+                bubble.style.background = `rgba(255, 255, 255, ${opacity})`;
+                
+                document.body.appendChild(bubble);
+            }
+            
+            // Add floating animation to bubbles
+            const bubbles = document.querySelectorAll('.bubble');
+            bubbles.forEach(bubble => {
+                const floatAnimation = () => {
+                    const currentTop = parseFloat(bubble.style.top);
+                    const newTop = currentTop + (Math.random() * 2 - 1);
+                    
+                    if (newTop > 0 && newTop < 100) {
+                        bubble.style.top = `${newTop}%`;
+                    }
+                    
+                    setTimeout(floatAnimation, 3000 + Math.random() * 2000);
+                };
+                
+                floatAnimation();
+            });
+        });
+    </script>
+</body>
+</html>
